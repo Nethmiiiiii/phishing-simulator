@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Simulation Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background: #f8f9fa; }
+        h1 { color: #2c3e50; }
+        .summary { background: white; padding: 20px; border-radius: 8px;
+                   margin-bottom: 24px; display: inline-block;
+                   box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .count { font-size: 2em; font-weight: bold; color: #e74c3c; }
+        table { width: 100%; border-collapse: collapse; background: white;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                border-radius: 8px; overflow: hidden; }
+        th { background: #2c3e50; color: white; padding: 12px 16px; text-align: left; }
+        td { padding: 10px 16px; border-bottom: 1px solid #eee; font-size: 0.9em; }
+        tr:hover td { background: #f0f4ff; }
+        .empty { text-align: center; padding: 40px; color: #999; }
+    </style>
+</head>
+<body>
+    <h1>📊 Phishing Simulation Results</h1>
+    <div class="summary">
+        Total clicks recorded: <span class="count">{{ clicks|length }}</span>
+    </div>
+
+    {% if clicks %}
+    <table>
+        <tr>
+            <th>Timestamp</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>IP Address</th>
+            <th>User Agent</th>
+        </tr>
+        {% for row in clicks %}
+        <tr>
+            {% for cell in row[:5] %}
+            <td>{{ cell }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <div class="empty">
+        <p>📭 No clicks recorded yet. Send the emails first using <code>python send_email.py</code></p>
+    </div>
+    {% endif %}
+</body>
+</html>

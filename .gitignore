@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual Environment
+venv/
+env/
+.env/
+.venv/
+
+# Environment Variables & Secrets
+.env
+*.env
+config.py
+
+# Logs & Tracking Data
+logs/
+*.csv
+*.log
+
+# Flask
+instance/
+.webassets-cache
+flask_session/
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Distribution / Build
+dist/
+build/
+*.egg-info/
+*.egg
